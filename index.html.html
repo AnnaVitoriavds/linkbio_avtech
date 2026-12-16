@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AV TECH (@av.techv) | Soluções Inteligentes, Resultados Reais</title>
+  <meta name="description" content="AV TECH - Sites profissionais, sistemas, aplicativos, automações com IA, marketing, design e treinamentos. Fale conosco pelo WhatsApp (61) 99398-5621." />
+
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B10',
+            graphite: '#1A1A26',
+            electric: '#8B2DF5',
+            electricLight: '#A855F7',
+            silver: '#C8CBD0',
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base e textura de grade tecnológica em Preto Obsidiana */
+    body {
+      background-color: #0B0B10;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .tech-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(200, 203, 208, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(200, 203, 208, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Feixes luminosos sutis de fundo */
+    .ambient-glow-top {
+      background: radial-gradient(circle at 50% 0%, rgba(139, 45, 245, 0.22) 0%, rgba(11, 11, 16, 0) 68%);
+    }
+
+    .ambient-glow-bottom {
+      background: radial-gradient(circle at 50% 100%, rgba(139, 45, 245, 0.14) 0%, rgba(11, 11, 16, 0) 65%);
+    }
+
+    /* Animação sutil de brilho néon no CTA principal */
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 22px rgba(139, 45, 245, 0.45), 0 4px 16px rgba(0, 0, 0, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 32px rgba(139, 45, 245, 0.72), 0 6px 20px rgba(0, 0, 0, 0.6);
+      }
+    }
+
+    .cta-neon {
+      animation: pulseGlow 3.2s infinite ease-in-out;
+    }
+
+    /* Estilo dos cards em Grafite Escuro com borda em Prata Metálico translúcido */
+    .service-card {
+      background-color: #1A1A26;
+      border: 1px solid rgba(200, 203, 208, 0.16);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  box-shadow 0.22s ease,
+                  background-color 0.22s ease;
+    }
+
+    .service-card:hover,
+    .service-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(139, 45, 245, 0.75);
+      background-color: #1F1F2E;
+      box-shadow: 0 8px 24px -6px rgba(139, 45, 245, 0.28);
+    }
+
+    .service-card:active {
+      transform: scale(0.985);
+    }
+
+    /* Ocultar barra de rolagem horizontal nos filtros mantendo funcionalidade */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="tech-grid-bg relative antialiased selection:bg-electric selection:text-white">
+
+  <!-- Camadas de iluminação ambiental -->
+  <div class="pointer-events-none fixed inset-0 ambient-glow-top z-0"></div>
+  <div class="pointer-events-none fixed inset-0 ambient-glow-bottom z-0"></div>
+
+  <!-- Container Principal Mobile-First (largura máxima 460px) -->
+  <main class="relative z-10 mx-auto flex min-h-screen w-full max-w-[460px] flex-col justify-between px-4 py-8 sm:px-5 sm:py-10">
+
+    <div>
+      <!-- 1. CABEÇALHO INSTITUCIONAL CENTRALIZADO -->
+      <header class="flex flex-col items-center text-center">
+
+        <!-- Badge discreto de perfil -->
+        <a href="https://www.instagram.com/av.techv/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Abrir perfil @av.techv no Instagram"
+           class="mb-5 inline-flex items-center gap-2 rounded-full border border-silver/20 bg-graphite/90 px-3.5 py-1.5 text-xs font-medium text-silver transition hover:border-electric/70 hover:text-white">
+          <span class="h-2 w-2 rounded-full bg-electric shadow-[0_0_8px_#8B2DF5]"></span>
+          <span>@av.techv • Brasília / Entorno DF</span>
+        </a>
+
+        <!-- Logotipo Oficial Estilizado AV TECH em SVG -->
+        <div class="mb-4 flex flex-col items-center">
+          <div class="relative flex h-24 w-24 items-center justify-center rounded-2xl border border-silver/20 bg-graphite/90 p-3 shadow-[0_0_30px_rgba(139,45,245,0.22)]">
+            <svg viewBox="0 0 140 110" class="h-full w-full overflow-visible" role="img" aria-label="Logotipo AV TECH">
+              <defs>
+                <!-- Gradiente Prata Metálico para o 'A' -->
+                <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="45%" stop-color="#C8CBD0" />
+                  <stop offset="100%" stop-color="#6B7280" />
+                </linearGradient>
+                <!-- Gradiente Roxo Elétrico para o 'V' -->
+                <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C084FC" />
+                  <stop offset="50%" stop-color="#8B2DF5" />
+                  <stop offset="100%" stop-color="#4C1D95" />
+                </linearGradient>
+                <!-- Brilho néon para o arco -->
+                <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="2.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Letra A geométrica em Prata Metálico -->
+              <polygon points="44,14 16,74 30,74 44,41 58,74 72,74" fill="url(#silverGrad)" />
+
+              <!-- Letra V geométrica em Roxo Elétrico sobreposta -->
+              <polygon points="56,14 70,14 86,52 102,14 116,14 86,78" fill="url(#purpleGrad)" />
+
+              <!-- Arco luminoso roxo atravessando o monograma -->
+              <path d="M 12,67 Q 58,36 118,32"
+                    fill="none"
+                    stroke="#C084FC"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                    filter="url(#neonGlow)" />
+
+              <!-- Texto TECH espaçado -->
+              <text x="70" y="96"
+                    text-anchor="middle"
+                    fill="#FFFFFF"
+                    font-family="Montserrat, sans-serif"
+                    font-weight="700"
+                    font-size="14"
+                    letter-spacing="7">TECH</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Título Principal -->
+        <h1 class="font-heading text-2xl font-extrabold tracking-wide text-white sm:text-[26px]">
+          AV TECH
+        </h1>
+
+        <!-- Lema -->
+        <p class="mt-1.5 text-sm font-semibold text-electricLight sm:text-base">
+          Soluções inteligentes, resultados reais.
+        </p>
+
+        <!-- Linha de Pilares -->
+        <p class="mt-2.5 max-w-[360px] text-xs leading-relaxed text-silver sm:text-[13px]">
+          Estratégia para crescer • Tecnologia que simplifica • Resultados que aparecem
+        </p>
+      </header>
+
+      <!-- 2. BOTÃO PRINCIPAL DE AÇÃO (CTA WHATSAPP) -->
+      <section class="mt-6" aria-label="Atendimento principal no WhatsApp">
+        <a href="https://wa.me/5561993985621?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20(%40av.techv)%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20AV%20TECH."
+           target="_blank"
+           rel="noopener noreferrer"
+           class="cta-neon group relative flex w-full items-center justify-between rounded-2xl bg-electric px-5 py-4 text-white transition-all duration-200 hover:bg-[#9942FA] active:scale-[0.985]">
+          <div class="flex items-center gap-3.5">
+            <!-- Ícone WhatsApp SVG -->
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
+              <svg class="h-6 w-6 fill-current text-white" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.182-1.359a9.93 9.93 0 0 0 4.849 1.262h.004c5.515 0 9.968-4.453 9.968-9.969A9.933 9.933 0 0 0 19.08 4.92 9.903 9.903 0 0 0 12.031 2zm5.805 14.273c-.246.693-1.428 1.326-1.984 1.408-.508.076-1.15.108-1.857-.117-.428-.136-.977-.318-1.68-.621-2.956-1.276-4.887-4.252-5.035-4.449-.147-.197-1.203-1.6-1.203-3.053 0-1.452.761-2.166 1.031-2.461.271-.296.59-.37.787-.37.197 0 .394.002.566.01.181.009.424-.069.663.506.246.591.836 2.044.909 2.192.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.311.385-.444.517-.148.148-.302.308-.13.603.172.296.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.148.468.123.64-.074.172-.197.738-.861.935-1.157.197-.295.394-.246.664-.148.271.099 1.722.812 2.017.96.295.148.492.222.566.345.074.123.074.714-.172 1.407z" />
+              </svg>
+            </div>
+            <div class="text-left">
+              <span class="block font-heading text-base font-bold leading-tight text-white">
+                Falar agora no WhatsApp
+              </span>
+              <span class="mt-0.5 block text-xs font-medium text-white/90">
+                (61) 99398-5621 • Orçamento personalizado
+              </span>
+            </div>
+          </div>
+
+          <!-- Seta de ação -->
+          <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 transition-transform duration-200 group-hover:translate-x-1">
+            <svg class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </div>
+        </a>
+      </section>
+
+      <!-- 3. SEÇÃO "NOSSAS SOLUÇÕES" COM FILTRO RÁPIDO -->
+      <section class="mt-8" aria-labelledby="solucoes-heading">
+        <div class="mb-3.5 flex items-center justify-between">
+          <h2 id="solucoes-heading" class="font-heading text-xs font-bold uppercase tracking-[0.14em] text-silver">
+            Nossas Soluções
+          </h2>
+          <span class="text-[11px] font-medium text-silver/70">Clique para iniciar no WhatsApp</span>
+        </div>
+
+        <!-- Filtros rápidos por categoria -->
+        <div class="no-scrollbar mb-4 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Filtrar soluções por categoria">
+          <button type="button"
+                  data-filter="all"
+                  class="filter-btn active shrink-0 rounded-full border border-electric bg-electric/20 px-3.5 py-1.5 text-xs font-semibold text-white transition">
+            Todos
+          </button>
+          <button type="button"
+                  data-filter="tech"
+                  class="filter-btn shrink-0 rounded-full border border-silver/20 bg-graphite px-3.5 py-1.5 text-xs font-medium text-silver transition hover:border-electric/60 hover:text-white">
+            Tecnologia & IA
+          </button>
+          <button type="button"
+                  data-filter="creative"
+                  class="filter-btn shrink-0 rounded-full border border-silver/20 bg-graphite px-3.5 py-1.5 text-xs font-medium text-silver transition hover:border-electric/60 hover:text-white">
+            Criação
+          </button>
+          <button type="button"
+                  data-filter="education"
+                  class="filter-btn shrink-0 rounded-full border border-silver/20 bg-graphite px-3.5 py-1.5 text-xs font-medium text-silver transition hover:border-electric/60 hover:text-white">
+            Educação
+          </button>
+        </div>
+
+        <!-- Lista de Cards de Serviços -->
+        <div id="services-list" class="flex flex-col gap-3">
+
+          <!-- Card 1: Criação de Sites Profissionais -->
+          <a href="https://wa.me/5561993985621?text=Ol%C3%A1!%20Tenho%20interesse%20em%20cria%C3%A7%C3%A3o%20de%20site%20profissional%20com%20a%20AV%20TECH."
+             target="_blank"
+             rel="noopener noreferrer"
+             data-category="tech"
+             class="service-card group flex items-center justify-between rounded-2xl p-3.5 sm:p-4">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-electric/30 bg-electric/10 text-electric transition-colors group-hover:bg-electric group-hover:text-white">
+                <!-- Ícone Monitor/Site -->
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-heading text-sm font-bold text-white sm:text-[15px]">
+                  Criação de Sites Profissionais
+                </h3>
+                <p class="mt-0.5 text-xs text-silver">
+                  Sites rápidos, responsivos e focados em conversão
+                </p>
+              </div>
+            </div>
+            <svg class="ml-2 h-4 w-4 shrink-0 text-silver/70 transition-all duration-200 group-hover:translate-x-1 group-hover:text-electricLight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+
+          <!-- Card 2: Sistemas e Aplicativos -->
+          <a href="https://wa.me/5561993985621?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20desenvolvimento%20de%20sistemas%20e%20aplicativos."
+             target="_blank"
+             rel="noopener noreferrer"
+             data-category="tech"
+             class="service-card group flex items-center justify-between rounded-2xl p-3.5 sm:p-4">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-electric/30 bg-electric/10 text-electric transition-colors group-hover:bg-electric group-hover:text-white">
+                <!-- Ícone Código </> -->
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-heading text-sm font-bold text-white sm:text-[15px]">
+                  Sistemas e Aplicativos
+                </h3>
+                <p class="mt-0.5 text-xs text-silver">
+                  Plataformas e apps sob medida para sua operação
+                </p>
+              </div>
+            </div>
+            <svg class="ml-2 h-4 w-4 shrink-0 text-silver/70 transition-all duration-200 group-hover:translate-x-1 group-hover:text-electricLight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+
+          <!-- Card 3: Automações com IA -->
+          <a href="https://wa.me/5561993985621?text=Ol%C3%A1!%20Quero%20automatizar%20processos%20com%20IA%20na%20minha%20empresa."
+             target="_blank"
+             rel="noopener noreferrer"
+             data-category="tech"
+             class="service-card group flex items-center justify-between rounded-2xl p-3.5 sm:p-4">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-electric/30 bg-electric/10 text-electric transition-colors group-hover:bg-electric group-hover:text-white">
+                <!-- Ícone Chip / IA -->
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <rect x="9" y="9" width="6" height="6" />
+                  <line x1="9" y1="1" x2="9" y2="4" />
+                  <line x1="15" y1="1" x2="15" y2="4" />
+                  <line x1="9" y1="20" x2="9" y2="23" />
+                  <line x1="15" y1="20" x2="15" y2="23" />
+                  <line x1="20" y1="9" x2="23" y2="9" />
+                  <line x1="20" y1="14" x2="23" y2="14" />
+                  <line x1="1" y1="9" x2="4" y2="9" />
+                  <line x1="1" y1="14" x2="4" y2="14" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-heading text-sm font-bold text-white sm:text-[15px]">
+                  Automações com IA
+                </h3>
+                <p class="mt-0.5 text-xs text-silver">
+                  Fluxos inteligentes para ganhar tempo e escalar
+                </p>
+              </div>
+            </div>
+            <svg class="ml-2 h-4 w-4 shrink-0 text-silver/70 transition-all duration-200 group-hover:translate-x-1 group-hover:text-electricLight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+
+          <!-- Card 4: Marketing Digital e Tráfego -->
+          <a href="https://wa.me/5561993985621?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20marketing%20digital%20e%20tr%C3%A1fego%20pago."
+             target="_blank"
+             rel="noopener noreferrer"
+             data-category="creative"
+             class="service-card group flex items-center justify-between rounded-2xl p-3.5 sm:p-4">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-electric/30 bg-electric/10 text-electric transition-colors group-hover:bg-electric group-hover:text-white">
+                <!-- Ícone Crescimento / Tráfego -->
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-heading text-sm font-bold text-white sm:text-[15px]">
+                  Marketing Digital e Tráfego
+                </h3>
+                <p class="mt-0.5 text-xs text-silver">
+                  Campanhas estratégicas para atrair clientes
+                </p>
+              </div>
+            </div>
+            <svg class="ml-2 h-4 w-4 shrink-0 text-silver/70 transition-all duration-200 group-hover:translate-x-1 group-hover:text-electricLight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+
+          <!-- Card 5: Branding, Design e Audiovisual -->
+          <a href="https://wa.me/5561993985621?text=Ol%C3%A1!%20Tenho%20interesse%20em%20branding%2C%20design%20gr%C3%A1fico%20ou%20audiovisual."
+             target="_blank"
+             rel="noopener noreferrer"
+             data-category="creative"
+             class="service-card group flex items-center justify-between rounded-2xl p-3.5 sm:p-4">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-electric/30 bg-electric/10 text-electric transition-colors group-hover:bg-electric group-hover:text-white">
+                <!-- Ícone Design / Caneta Vetorial -->
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                  <path d="M2 2l7.586 7.586" />
+                  <circle cx="11" cy="11" r="2" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-heading text-sm font-bold text-white sm:text-[15px]">
+                  Branding, Design e Audiovisual
+                </h3>
+                <p class="mt-0.5 text-xs text-silver">
+                  Identidade visual, artes e produção criativa
+                </p>
+              </div>
+            </div>
+            <svg class="ml-2 h-4 w-4 shrink-0 text-silver/70 transition-all duration-200 group-hover:translate-x-1 group-hover:text-electricLight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+
+          <!-- Card 6: Aulas e Treinamentos -->
+          <a href="https://wa.me/5561993985621?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20aulas%20e%20treinamentos%20da%20AV%20TECH."
+             target="_blank"
+             rel="noopener noreferrer"
+             data-category="education"
+             class="service-card group flex items-center justify-between rounded-2xl p-3.5 sm:p-4">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-electric/30 bg-electric/10 text-electric transition-colors group-hover:bg-electric group-hover:text-white">
+                <!-- Ícone Capelo / Educação -->
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-heading text-sm font-bold text-white sm:text-[15px]">
+                  Aulas e Treinamentos
+                </h3>
+                <p class="mt-0.5 text-xs text-silver">
+                  Inglês, programação, robótica e capacitação
+                </p>
+              </div>
+            </div>
+            <svg class="ml-2 h-4 w-4 shrink-0 text-silver/70 transition-all duration-200 group-hover:translate-x-1 group-hover:text-electricLight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. BARRA DE AÇÕES RÁPIDAS E RODAPÉ -->
+    <footer class="mt-9 border-t border-silver/15 pt-6">
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Botão Copiar Número de WhatsApp -->
+        <button type="button"
+                id="copy-phone-btn"
+                class="flex items-center justify-center gap-2 rounded-xl border border-silver/20 bg-graphite px-3.5 py-3 text-xs font-semibold text-white transition hover:border-electric/70 hover:bg-[#222232] active:scale-[0.98]">
+          <svg id="copy-icon" class="h-4 w-4 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span id="copy-btn-text">(61) 99398-5621</span>
+        </button>
+
+        <!-- Botão Abrir Perfil no Instagram -->
+        <a href="https://www.instagram.com/av.techv/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2 rounded-xl border border-silver/20 bg-graphite px-3.5 py-3 text-xs font-semibold text-white transition hover:border-electric/70 hover:bg-[#222232] active:scale-[0.98]">
+          <svg class="h-4 w-4 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+          <span>@av.techv</span>
+        </a>
+      </div>
+
+      <!-- Direitos Autorais -->
+      <p class="mt-6 text-center text-[11px] font-medium text-silver/70">
+        © AV TECH • Soluções inteligentes, resultados reais.
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Toast de Feedback Visual (Copiar Telefone) -->
+  <div id="toast-feedback"
+       role="status"
+       aria-live="polite"
+       class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full border border-electric/60 bg-graphite/95 px-4 py-2 text-xs font-semibold text-white opacity-0 shadow-[0_8px_25px_rgba(139,45,245,0.45)] backdrop-blur-md transition-all duration-300">
+    ✓ Número (61) 99398-5621 copiado!
+  </div>
+
+  <!-- Scripts de Interatividade: Filtro de Categorias e Cópia de Telefone -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Filtro rápido por categoria
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const serviceCards = document.querySelectorAll('.service-card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedFilter = btn.getAttribute('data-filter');
+
+          // Atualiza estilo visual dos botões de filtro
+          filterButtons.forEach((b) => {
+            b.classList.remove('active', 'border-electric', 'bg-electric/20', 'text-white', 'font-semibold');
+            b.classList.add('border-silver/20', 'bg-graphite', 'text-silver', 'font-medium');
+          });
+
+          btn.classList.add('active', 'border-electric', 'bg-electric/20', 'text-white', 'font-semibold');
+          btn.classList.remove('border-silver/20', 'bg-graphite', 'text-silver', 'font-medium');
+
+          // Filtra os cartões
+          serviceCards.forEach((card) => {
+            const cardCategory = card.getAttribute('data-category');
+            if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // 2. Copiar número de WhatsApp com feedback visual (compatível com iframes)
+      const copyBtn = document.getElementById('copy-phone-btn');
+      const copyBtnText = document.getElementById('copy-btn-text');
+      const toast = document.getElementById('toast-feedback');
+      const rawPhone = '61993985621';
+      let toastTimeout;
+
+      copyBtn.addEventListener('click', () => {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = rawPhone;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'absolute';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+
+          // Feedback no botão
+          copyBtnText.textContent = 'Número copiado!';
+          copyBtn.classList.add('border-electric', 'bg-electric/20');
+
+          // Feedback no Toast flutuante
+          toast.classList.remove('opacity-0', 'translate-y-4');
+          toast.classList.add('opacity-100', 'translate-y-0');
+
+          clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => {
+            copyBtnText.textContent = '(61) 99398-5621';
+            copyBtn.classList.remove('border-electric', 'bg-electric/20');
+            toast.classList.remove('opacity-100', 'translate-y-0');
+            toast.classList.add('opacity-0', 'translate-y-4');
+          }, 2400);
+        } catch (err) {
+          console.error('Erro ao copiar número:', err);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
